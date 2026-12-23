@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="Email Signature Studio — thiết kế, quản lý và tạo chữ ký email.">
+  <title>Email Signature Studio</title>
+  <link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">ES</span><span><b>Email Signature</b><small>STUDIO</small></span></a>
+    <nav><button class="nav-btn active" data-view="gallery">Thư viện mẫu</button><button class="nav-btn" data-view="create">Tạo chữ ký</button><button class="nav-btn" data-view="admin">Quản lý mẫu</button></nav>
+    <span class="local-pill"><i></i> Static · GitHub Pages</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow">EMAIL SIGNATURE WORKSPACE</span><h1>Chữ ký chuyên nghiệp.<br><em>Nhận diện nhất quán.</em></h1><p>Chọn mẫu, xem trước, nhập thông tin và xuất chữ ký HTML dùng cho Gmail hoặc Outlook.</p><div class="hero-actions"><button class="btn primary" data-go="gallery">Khám phá mẫu <span>→</span></button><button class="btn ghost" data-go="admin">Mở Studio quản lý</button></div></div>
+      <div class="hero-art"><div class="art-window"><div class="window-dots"><i></i><i></i><i></i><span>LIVE SIGNATURE PREVIEW</span></div><div class="mock-sign"><div class="avatar">NA</div><div><strong>NGUYỄN ANH</strong><b>Business Development</b><small>+84 900 123 456</small><small>anh.nguyen@example.com</small><small>www.company.com</small></div></div><div class="art-line"></div><div class="art-label">DESIGNED FOR YOUR BRAND</div></div></div>
+    </section>
+    <section class="view active" id="view-gallery">
+      <div class="section-head"><div><span class="eyebrow">TEMPLATE LIBRARY</span><h2>Chọn phong cách của bạn</h2><p>Các mẫu được bật sẽ hiển thị tại đây. Chọn một mẫu để xem chi tiết.</p></div><span class="count" id="template-count">0 mẫu</span></div>
+      <div class="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="Corporate">Corporate</button><button class="filter" data-filter="Minimal">Minimal</button><button class="filter" data-filter="Executive">Executive</button><button class="filter" data-filter="Marketing">Marketing</button></div>
+      <div class="template-grid" id="template-grid"></div>
+      <div class="empty hidden" id="gallery-empty">Chưa có mẫu đang bật. Vào Quản lý mẫu để bật template.</div>
+    </section>
+    <section class="view" id="view-create">
+      <div class="section-head"><div><span class="eyebrow">SIGNATURE GENERATOR</span><h2>Tạo chữ ký email</h2><p>Chọn mẫu và điền thông tin. Bản xem trước cập nhật ngay khi bạn nhập.</p></div><button class="btn ghost" data-go="gallery">← Chọn mẫu khác</button></div>
+      <div class="builder">
+        <div class="panel form-panel"><div class="panel-title"><span>01 / THÔNG TIN CỦA BẠN</span><button class="text-btn" id="reset-form">Đặt lại</button></div><form id="signature-form">
+          <label>Họ và tên<input name="name" value="Nguyễn Anh" placeholder="Nguyễn Văn A" required></label>
+          <label>Chức danh<input name="title" value="Business Development" placeholder="Chức danh"></label>
+          <label>Phòng ban<input name="department" value="Commercial Department" placeholder="Phòng ban"></label>
+          <div class="two"><label>Email<input name="email" type="email" value="anh.nguyen@example.com"></label><label>Điện thoại<input name="phone" value="+84 900 123 456"></label></div>
+          <label>Website<input name="website" value="https://company.com"></label>
+          <label>Công ty<input name="company" value="COMPANY NAME"></label>
+          <label>Địa chỉ<input name="address" placeholder="Địa chỉ văn phòng"></label>
+          <label>URL ảnh chân dung<input name="photo" type="url" placeholder="https://..."></label>
+          <label>URL logo<input name="logo" type="url" placeholder="https://..."></label>
+          <label>LinkedIn<input name="linkedin" type="url" placeholder="https://linkedin.com/in/..."></label>
+          <label>Facebook<input name="facebook" type="url" placeholder="https://facebook.com/..."></label>
+        </form><div class="image-note">Dùng URL HTTPS công khai cho ảnh/logo để email người nhận có thể tải và hiển thị.</div></div>
+        <div class="panel preview-panel"><div class="panel-title"><span>02 / LIVE PREVIEW</span><span class="preview-state">● Cập nhật trực tiếp</span></div><div class="selected-template" id="selected-template"></div><div class="preview-canvas"><div id="signature-preview"></div></div><div class="export-actions"><button class="btn primary" id="copy-signature">Copy chữ ký HTML</button><button class="btn secondary" id="download-html">Download HTML</button></div><p class="hint" id="copy-status">Kết quả được tạo ngay trên trình duyệt; dữ liệu biểu mẫu không gửi lên máy chủ.</p></div>
+      </div>
+    </section>
+    <section class="view" id="view-admin">
+      <div class="section-head"><div><span class="eyebrow">ADMIN WORKSPACE</span><h2>Quản lý thư viện mẫu</h2><p>Tạo mẫu mới, chỉnh sửa thiết kế, bật/tắt và xuất cấu hình để đưa lên GitHub.</p></div><button class="btn primary" id="new-template">＋ Tạo template</button></div>
+      <div class="admin-layout"><div class="panel admin-list"><div class="panel-title"><span>TEMPLATE REGISTRY</span><span class="count" id="admin-count">0</span></div><div id="admin-template-list"></div><div class="publish-box"><b>Publish lên GitHub</b><p>Ứng dụng tĩnh không tự ghi vào repository. Xuất JSON rồi commit vào <code>data/templates.json</code> để cập nhật website.</p><button class="btn secondary full" id="export-registry">Download template registry</button><label class="import-label">Import registry JSON<input type="file" id="import-registry" accept="application/json"></label></div></div>
+      <div class="panel editor-panel"><div class="panel-title"><span>VISUAL TEMPLATE EDITOR</span><span class="editor-tag">LOCAL DRAFT</span></div><div class="editor-toolbar"><label>Tên mẫu<input id="editor-name" value="New Template"></label><label>Danh mục<select id="editor-category"><option>Corporate</option><option>Minimal</option><option>Executive</option><option>Marketing</option></select></label><label>Màu chủ đạo<input id="editor-color" type="color" value="#1769aa"></label></div>
+        <div class="editor-body"><aside class="components"><b>THÀNH PHẦN</b><button data-add="name">＋ Tên nhân viên</button><button data-add="title">＋ Chức danh</button><button data-add="contact">＋ Thông tin liên hệ</button><button data-add="logo">＋ Logo công ty</button><button data-add="photo">＋ Ảnh nhân viên</button><button data-add="social">＋ Social links</button><button data-add="divider">＋ Đường phân cách</button><p>Chọn thành phần để thêm vào bố cục mẫu.</p></aside><div class="design-area"><div class="canvas-label">EMAIL CANVAS · 600 PX</div><div id="editor-canvas" class="editor-canvas"></div></div><aside class="properties"><b>THUỘC TÍNH</b><label>Văn bản<input id="prop-text" placeholder="Nội dung"></label><label>Kích thước chữ<select id="prop-size"><option value="12">12 px</option><option value="14" selected>14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="22">22 px</option></select></label><label>Màu chữ<input id="prop-color" type="color" value="#26374a"></label><button class="btn danger full" id="delete-component">Xóa thành phần</button></aside></div>
+        <div class="editor-footer"><span id="editor-status">Chọn một thành phần để chỉnh sửa thuộc tính.</span><button class="btn secondary" id="preview-template">Xem trước</button><button class="btn primary" id="save-template">Lưu template</button></div>
+      </div></div>
+    </section>
+  </main>
+  <footer><span>EMAIL SIGNATURE STUDIO</span><span>Designed for a consistent brand experience.</span><span>Static application · No backend</span></footer>
+  <div class="toast" id="toast"></div>
+  <script src="./assets/js/app.js"></script>
+</body></html>
