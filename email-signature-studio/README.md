@@ -3,23 +3,24 @@
 Static Email Signature Builder inside `email-signature-studio/`.
 
 ## Features
-- User template gallery with enabled/disabled filtering and category filters.
-- Signature generator with live preview and HTML download/copy.
-- Admin template registry editor, create/edit/enable/disable, JSON import/export.
-- Local visual component editor with basic text/size/color controls.
-- No application backend or database; employee form data stays in the browser.
+- Employee portal with enabled template gallery and category filters.
+- Signature generator with live preview, HTML copy, and HTML download.
+- Admin template registry: create, edit, enable/disable, import/export JSON.
+- Basic visual component editor for text, size, and color.
+- No application server or database; employee form data remains in the browser.
 
-## Publish with GitHub Pages
-1. Merge this feature branch into `main` after review.
-2. In repository Settings → Pages, select **Deploy from a branch**.
-3. Select `main` and folder `/ (root)` only if the repository root has a Pages entry point. For this nested app, add a small root redirect or configure a workflow to deploy the `email-signature-studio` folder as the Pages artifact.
-4. The app will be available at `https://<owner>.github.io/<repository>/email-signature-studio/`.
+## Publish
+The repository includes a GitHub Actions workflow at `.github/workflows/email-signature-studio-pages.yml`.
+When changes are pushed to `main`, the workflow enables/configures GitHub Pages and deploys the contents of this folder.
+After the first successful deployment, the site is available at:
 
-## Template workflow
-- Admin imports/edits registry in the browser and downloads `templates.json`.
-- Commit the updated file to `email-signature-studio/data/templates.json`.
-- For custom editor output, the current Studio stores drafts in browser memory; commit the registry JSON to publish changes across users.
-- Use public HTTPS image URLs. Avoid embedding GitHub credentials or personal access tokens in frontend code.
+`https://daoaigiangnam.github.io/kpi_dashboard/`
 
-## Important
-This first implementation is a working static MVP. It intentionally does not pretend to provide server-side admin authentication or direct repository writes. The editor has a component-based visual canvas and template JSON workflow; production email compatibility should be validated in Gmail, Outlook desktop/web, and mobile clients before organization-wide rollout.
+## Updating shared templates
+- Admin edits/imports the template registry in the browser and exports `templates.json`.
+- Commit the updated file to `email-signature-studio/data/templates.json` on `main`.
+- The workflow automatically republishes the site.
+- Use publicly accessible HTTPS image URLs. Never place GitHub credentials or personal access tokens in frontend code.
+
+## Limitations
+This is a static MVP. It does not provide server-side admin authentication, shared live editing, or direct browser-to-GitHub writes. Changes made in an admin browser are local until exported and committed to the repository. Validate generated HTML in Gmail, Outlook desktop/web, and mobile clients before organization-wide rollout.
