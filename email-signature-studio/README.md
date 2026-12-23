@@ -27,3 +27,5 @@ This is a static MVP. It does not provide server-side admin authentication, shar
 
 
 Deployment workflow updated to enable GitHub Pages automatically.
+
+The deployment workflow is configured to enable the Pages site on its first successful run.
