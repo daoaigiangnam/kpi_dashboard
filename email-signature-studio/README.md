@@ -24,3 +24,6 @@ After the first successful deployment, the site is available at:
 
 ## Limitations
 This is a static MVP. It does not provide server-side admin authentication, shared live editing, or direct browser-to-GitHub writes. Changes made in an admin browser are local until exported and committed to the repository. Validate generated HTML in Gmail, Outlook desktop/web, and mobile clients before organization-wide rollout.
+
+
+Deployment workflow updated to enable GitHub Pages automatically.
