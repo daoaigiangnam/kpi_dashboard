@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "corporate-blue",
+      "name": "Corporate Blue",
+      "category": "Corporate",
+      "enabled": true,
+      "description": "Bố cục chuyên nghiệp với nhận diện xanh và thông tin liên hệ rõ ràng.",
+      "color": "#1769aa",
+      "layout": [
+        "photo",
+        "identity",
+        "contact",
+        "social"
+      ],
+      "kind": "corporate"
+    },
+    {
+      "id": "minimal-clean",
+      "name": "Minimal Clean",
+      "category": "Minimal",
+      "enabled": true,
+      "description": "Phong cách tối giản, tinh gọn và dễ đọc trên mọi thiết bị.",
+      "color": "#34495e",
+      "layout": [
+        "identity",
+        "divider",
+        "contact"
+      ],
+      "kind": "minimal"
+    },
+    {
+      "id": "executive-dark",
+      "name": "Executive Signature",
+      "category": "Executive",
+      "enabled": true,
+      "description": "Phong cách lãnh đạo với tông màu đậm và điểm nhấn sang trọng.",
+      "color": "#9b7b45",
+      "layout": [
+        "identity",
+        "contact",
+        "social"
+      ],
+      "kind": "executive"
+    },
+    {
+      "id": "marketing-banner",
+      "name": "Marketing Banner",
+      "category": "Marketing",
+      "enabled": true,
+      "description": "Chữ ký có banner chiến dịch bên dưới thông tin nhân viên.",
+      "color": "#16816d",
+      "layout": [
+        "identity",
+        "contact",
+        "banner",
+        "social"
+      ],
+      "kind": "banner"
+    },
+    {
+      "id": "modern-photo",
+      "name": "Modern Portrait",
+      "category": "Corporate",
+      "enabled": true,
+      "description": "Ảnh chân dung kết hợp thông tin cá nhân theo bố cục hiện đại.",
+      "color": "#6554a4",
+      "layout": [
+        "photo",
+        "identity",
+        "contact"
+      ],
+      "kind": "portrait"
+    },
+    {
+      "id": "simple-contact",
+      "name": "Simple Contact",
+      "category": "Minimal",
+      "enabled": false,
+      "description": "Mẫu thông tin liên hệ gọn nhẹ.",
+      "color": "#276a83",
+      "layout": [
+        "identity",
+        "contact"
+      ],
+      "kind": "minimal"
+    }
+  ]
+}
